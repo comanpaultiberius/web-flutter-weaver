@@ -1,12 +1,30 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import React, { useRef } from 'react';
+import Navigation from '@/components/Navigation';
+import Hero from '@/components/Hero';
+import WebsiteConverter from '@/components/WebsiteConverter';
+import Features from '@/components/Features';
+import Footer from '@/components/Footer';
 
 const Index = () => {
+  const converterRef = useRef<HTMLDivElement>(null);
+
+  const scrollToConverter = () => {
+    converterRef.current?.scrollIntoView({ 
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen bg-white">
+      <Navigation />
+      <Hero onGetStarted={scrollToConverter} />
+      <div ref={converterRef}>
+        <WebsiteConverter />
       </div>
+      <Features />
+      <Footer />
     </div>
   );
 };
